@@ -1,0 +1,31 @@
+{
+    "chanho": {
+        "f78e09a9-3d3e-4275-af59-16b59d425507": {
+            "balance": 100,
+            "histories": [
+                {
+                    "wAmount": 1000,
+                    "wHistory": "간식",
+                    "wRegDate": "2026-06-02 10:22:54",
+                    "wModDate": "2026-06-02 10:22:54"
+                },
+                {
+                    "dAmount": 100,
+                    "dHistory": "용돈",
+                    "dRegDate": "2026-06-02 10:12:01",
+                    "dModDate": "2026-06-02 10:12:01"
+                },
+                {
+                    "dAmount": 1000,
+                    "dHistory": "용돈",
+                    "dRegDate": "2026-06-02 10:11:33",
+                    "dModDate": "2026-06-02 10:11:33"
+                }
+            ]
+        },
+        "1dd3bcf0-e2a4-4502-900a-d07e8479d189": {
+            "balance": 0,
+            "histories": []
+        }
+    }
+}

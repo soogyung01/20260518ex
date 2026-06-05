@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>네이버 실시간 뉴스 수집기</title>
+    <style>
+        body {
+            font-family: 'Malgun Gothic', sans-serif;
+            margin: 40px;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        h1 {
+            color: #03c75a; /* 네이버 고유 색상 */
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .search-form {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            gap: 10px;
+        }
+        .search-input {
+            width: 60%;
+            padding: 14px;
+            font-size: 16px;
+            border: 2px solid #03c75a;
+            border-radius: 6px;
+            outline: none;
+        }
+        .search-btn {
+            padding: 14px 28px;
+            font-size: 16px;
+            background-color: #03c75a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .search-btn:hover {
+            background-color: #02a84c;
+        }
+        .summary-box {
+            font-size: 16px;
+            margin-bottom: 20px;
+            padding: 12px;
+            background-color: #eef9f2;
+            border-left: 5px solid #03c75a;
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        th, td {
+            border: 1px solid #e2e8f0;
+            padding: 14px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #f1f5f9;
+            color: #475569;
+            font-weight: bold;
+        }
+        tr:hover {
+            background-color: #f8fafc;
+        }
+        .link-btn {
+            display: inline-block;
+            padding: 4px 8px;
+            background-color: #3b82f6;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+        .link-btn.org {
+            background-color: #64748b;
+        }
+        .link-btn:hover {
+            opacity: 0.9;
+        }
+        /* 네이버 검색 키워드 하이라이팅 b 태그 가공 */
+        table b {
+            color: #df2121;
+            background-color: #fff9db;
+            padding: 0 2px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📰 네이버 실시간 뉴스 수집기</h1>
+    
+    <form class="search-form" method="POST">
+        <input type="text" name="search_word" class="search-input" placeholder="검색하고 싶은 뉴스의 키워드를 입력하세요" value="{{ search_word }}" required>
+        <button type="submit" class="search-btn">뉴스 가져오기</button>
+    </form>
+
+    {% if search_word %}
+        <div class="summary-box">
+            🔍 <b>'{{ search_word }}'</b> 검색 키워드로 총 <b>{{ total_cnt }}</b>개의 실시간 뉴스를 안전하게 수집했습니다.
+        </div>
+
+        {% if results %}
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 6%;">번호</th>
+                        <th style="width: 25%;">뉴스 제목</th>
+                        <th style="width: 44%;">내용 요약</th>
+                        <th style="width: 15%;">네이버 등록일</th>
+                        <th style="width: 10%;">이동 링크</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in results %}
+                        <tr>
+                            <td>{{ item.cnt }}</td>
+                            <td>{{ item.title | safe }}</td>
+                            <td>{{ item.description | safe }}</td>
+                            <td style="font-size: 13px; color: #666;">{{ item.pDate }}</td>
+                            <td>
+                                <a href="{{ item.link }}" class="link-btn" target="_blank">네이버 뉴스</a>
+                                {% if item.org_link %}
+                                    <a href="{{ item.org_link }}" class="link-btn org" target="_blank">언론사 원본</a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p style="text-align: center; color: #94a3b8; margin-top: 60px; font-size: 16px;">데이터가 존재하지 않습니다.</p>
+        {% endif %}
+    {% endif %}
+</div>
+
+</body>
+</html>

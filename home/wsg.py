@@ -182,3 +182,5 @@ while flag:
                  print(f'------{key}님의 정보----------')
                  printAllMemberInfo(value)         
                  print('-' * 30)
+
+                 
